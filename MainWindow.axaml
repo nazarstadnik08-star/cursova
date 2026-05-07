@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="cursova.MainWindow"
+        Title="Задача комівояжера (TSP Solver)" 
+        Width="1100" Height="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    
+    <Grid ColumnDefinitions="320, *">
+        <ScrollViewer Grid.Column="0">
+            <StackPanel Margin="15" Spacing="10">
+                
+                <TextBlock Text="1. ВИПАДКОВА ГЕНЕРАЦІЯ" FontWeight="Bold" FontSize="15" Foreground="#333333"/>
+                
+                <TextBlock Text="Кількість міст (n): [від 3 до 1000]" FontSize="12" Foreground="#666666"/>
+                <TextBox Name="InputNodes" Text="5" Watermark="3-1000"/>
+                
+                <Grid ColumnDefinitions="*, 10, *">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Мін. [0-1000]:" FontSize="12" Foreground="#666666"/>
+                        <TextBox Name="InputMinDist" Text="10" Watermark=">= 0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Макс. [0-1000]:" FontSize="12" Foreground="#666666"/>
+                        <TextBox Name="InputMaxDist" Text="150" Watermark="&lt;= 1000"/>
+                    </StackPanel>
+                </Grid>
+                
+                <Button Content="Згенерувати граф" Click="BtnGenerate_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#007ACC" Foreground="White"/>
+                
+                <Separator Height="1" Background="Gray" Margin="0,10"/>
+                
+                <TextBlock Text="2. РУЧНЕ ВВЕДЕННЯ" FontWeight="Bold" FontSize="15" Foreground="#333333"/>
+                <TextBlock Text="Введіть матрицю (числа 0-1000):" FontSize="12" Foreground="#666666" TextWrapping="Wrap"/>
+                
+                <TextBox Name="InputMatrix" AcceptsReturn="True" Height="140" Watermark="0 10 15&#x0a;10 0 20&#x0a;15 20 0" FontFamily="Consolas"/>
+                <Button Content="Застосувати матрицю" Click="BtnManual_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#007ACC" Foreground="White"/>
+                
+                <Separator Height="1" Background="Gray" Margin="0,10"/>
+                
+                <TextBlock Text="3. АЛГОРИТМИ" FontWeight="Bold" FontSize="15" Foreground="#333333"/>
+                <Button Content="Найближчий сусід" Click="BtnNearest_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                <Button Content="Жадібний алгоритм" Click="BtnGreedy_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                <Button Content="Імітація відпалу" Click="BtnAnnealing_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                
+                <Button Content="Зберегти звіт у файл" Click="BtnSave_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,15,0,0" Background="#28A745" Foreground="White"/>
+                <Button Content="Очистити консоль" Click="BtnClear_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,5,0,0" Background="#E0E0E0"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Column="1" RowDefinitions="3*, 2*" Margin="15">
+            <Border Grid.Row="0" BorderBrush="Silver" BorderThickness="1" Background="White" CornerRadius="5" Margin="0,0,0,10">
+                <Canvas Name="GraphCanvas" Margin="10" ClipToBounds="True"/>
+            </Border>
+            <Border Grid.Row="1" BorderBrush="Silver" BorderThickness="1" Background="White" CornerRadius="5">
+                <ScrollViewer Name="MainScrollViewer">
+                    <TextBlock Name="OutputText" Margin="15" FontSize="14" TextWrapping="Wrap" FontFamily="Consolas" Foreground="Black"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
